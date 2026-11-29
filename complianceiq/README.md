@@ -48,16 +48,16 @@ Hosted servers wipe their disk on restart, so the local `data/qdrant_local` stor
 1. Create a free cluster at https://cloud.qdrant.io
 2. Copy the cluster URL and an API key; you'll use them as `QDRANT_URL` and `QDRANT_API_KEY`.
 
-### 2. Backend on Render
+### 2. Backend on Railway
 
-1. https://render.com → New → Web Service → connect this GitHub repo
+1. https://railway.com → New → Web Service → connect this GitHub repo
 2. Root Directory: `complianceiq`
 3. Build Command: `pip install -r requirements.txt`
 4. Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 5. Environment: add every variable from `.env.example` with your real values, including `QDRANT_URL` and `QDRANT_API_KEY`.
-6. Deploy, then check `https://<your-service>.onrender.com/docs` loads.
+6. Deploy and ensure it is live
 
-Railway works the same way: it picks up the `Procfile` automatically.
+Railway picks up the `Procfile` automatically.
 
 ### 3. Frontend on Streamlit Community Cloud
 
@@ -66,14 +66,10 @@ Railway works the same way: it picks up the `Procfile` automatically.
 3. Advanced settings → Secrets:
 
 ```toml
-API_URL = "https://<your-service>.onrender.com/api"
+API_URL = "YOUR_RAILWAY_SERVICE_DOMAIN/api"
 ```
 
 To enable Google login, also add an `[auth]` section (see https://docs.streamlit.io/develop/concepts/connections/authentication) with
 `redirect_uri = "https://<your-app>.streamlit.app/oauth2callback"`.
 
-### Notes
 
-- `audit.db` and `versions.db` (SQLite) live on the server disk and reset on free-tier restarts. Use a persistent disk (Render paid / Railway volume) to keep them.
-- Render's free tier sleeps after ~15 minutes idle; the first request afterwards takes ~1 minute.
-- The reranker loads a `sentence-transformers` model (PyTorch). If the backend runs out of memory on a 512 MB free instance, use a larger instance.
