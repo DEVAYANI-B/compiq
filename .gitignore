@@ -1,0 +1,11 @@
+.env
+complianceiq/.env
+venv/
+
+__pycache__/
+*.pyc
+complianceiq/data/
+
+compiq/
+repo-backup.git/
+.devcontainer/

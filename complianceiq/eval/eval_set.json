@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What are the encryption requirements for customer data?",
+    "expected_docs": ["regulation.pdf"],
+    "expected_keywords": ["encryption", "rest", "transit"]
+  },
+  {
+    "question": "What is the data retention period according to the company policy?",
+    "expected_docs": ["company_policy.pdf"],
+    "expected_keywords": ["seven years", "7 years"]
+  },
+  {
+    "question": "What breach notification timeline does the regulation require?",
+    "expected_docs": ["regulation.pdf"],
+    "expected_keywords": ["72 hours"]
+  }
+]
